@@ -4,10 +4,10 @@ import {
     FaGraduationCap, FaDraftingCompass,
     FaDumbbell, FaBookOpen, FaBullseye, FaHandshake,
     FaSpider, FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaGithub,
-    FaReact, FaCss3Alt, FaJs, FaPhp, FaUserGraduate,
+    FaReact, FaCss3Alt, FaJs, FaPhp, FaUserGraduate, FaJava, FaPython,
     FaBriefcase, FaUsers, FaSchool, FaRocket, FaLock
 } from "react-icons/fa";
-import { SiMysql } from "react-icons/si";
+import { SiMysql, SiSpringboot, SiFlask } from "react-icons/si";
 
 /* ══════════════════════════════════════════════════════════
    GLOBAL STYLES
@@ -68,7 +68,7 @@ const G = () => (
     @keyframes ancPop {0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.45)}}
     @keyframes cardGlow{0%,100%{box-shadow:0 8px 30px rgba(0,0,0,.5)}50%{box-shadow:0 0 28px 5px rgba(192,18,26,.3),0 18px 50px rgba(0,0,0,.7)}}
 
-    /* spider crawl */
+    /* spider crawl (scroll spider) */
     @keyframes lL1{0%,100%{transform:rotate(-26deg)}50%{transform:rotate(-58deg)}}
     @keyframes lL2{0%,100%{transform:rotate(-6deg)} 50%{transform:rotate(-38deg)}}
     @keyframes lL3{0%,100%{transform:rotate(14deg)} 50%{transform:rotate(-16deg)}}
@@ -79,32 +79,36 @@ const G = () => (
     @keyframes lR4{0%,100%{transform:rotate(-34deg)}50%{transform:rotate(-11deg)}}
     @keyframes bB  {0%,100%{transform:scaleY(1) scaleX(1)}50%{transform:scaleY(.92) scaleX(1.06)}}
 
-    /* ── Spider-Man hero character ── */
-    @keyframes spFloat {0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-22px) rotate(2deg)}}
-    @keyframes spArmR  {0%,100%{transform:rotate(-18deg)}50%{transform:rotate(-62deg)}}
-    @keyframes spArmL  {0%,100%{transform:rotate(14deg)} 50%{transform:rotate(48deg)}}
-    @keyframes spLegR  {0%,100%{transform:rotate(-8deg)} 50%{transform:rotate(22deg)}}
-    @keyframes spLegL  {0%,100%{transform:rotate(7deg)}  50%{transform:rotate(-24deg)}}
-    @keyframes spWebL  {0%{stroke-dashoffset:110;opacity:0}18%{opacity:1}100%{stroke-dashoffset:0;opacity:.7}}
+    /* ── BIT the code-spider hero mascot ── */
+    @keyframes botSwing {0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+    @keyframes botBob   {0%,100%{transform:translateY(0)}50%{transform:translateY(14px)}}
+    @keyframes botLegA  {0%,100%{transform:rotate(0deg)}50%{transform:rotate(-13deg)}}
+    @keyframes botLegB  {0%,100%{transform:rotate(0deg)}50%{transform:rotate(13deg)}}
+    @keyframes eyeBlink {0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+    @keyframes pupilLook{0%,100%{transform:translateX(-9px)}40%,60%{transform:translateX(9px)}}
+    @keyframes codeRise {0%{transform:translateY(0) scale(.8);opacity:0}18%{opacity:1}100%{transform:translateY(-140px) scale(1.15);opacity:0}}
+    @keyframes webDraw  {from{stroke-dashoffset:700}to{stroke-dashoffset:0}}
+    @keyframes glowPulse{0%,100%{opacity:.55}50%{opacity:1}}
+    @keyframes codeType {0%{transform:scaleX(0)}55%,100%{transform:scaleX(1)}}
+    @keyframes antBlink {0%,100%{fill:#f5c842}50%{fill:#e01b24}}
     @keyframes bubblePop{0%{transform:scale(0) rotate(-5deg);opacity:0}70%{transform:scale(1.08) rotate(1deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
     @keyframes bubbleWave{0%,100%{transform:scale(1) rotate(0deg)}25%{transform:scale(1.04) rotate(-.8deg)}75%{transform:scale(.97) rotate(.6deg)}}
     @keyframes typingDot{0%,80%,100%{opacity:0}40%{opacity:1}}
-    @keyframes heroEntrance{from{transform:translateX(120px) rotate(8deg);opacity:0}to{transform:translateX(0) rotate(0);opacity:1}}
-    @keyframes weblineGrow{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+    @keyframes heroEntrance{from{transform:translateY(-160px);opacity:0}to{transform:translateY(0);opacity:1}}
 
-    .sp-body{animation:spFloat 4.5s ease-in-out infinite;transform-origin:130px 200px;}
-    .sp-arm-r{animation:spArmR 1.4s ease-in-out infinite;transform-origin:158px 170px;}
-    .sp-arm-l{animation:spArmL 1.4s ease-in-out infinite .22s;transform-origin:102px 170px;}
-    .sp-leg-r{animation:spLegR 1.4s ease-in-out infinite .12s;transform-origin:148px 310px;}
-    .sp-leg-l{animation:spLegL 1.4s ease-in-out infinite .34s;transform-origin:112px 310px;}
-    .sp-web  {animation:spWebL 2.4s ease-out infinite .8s;stroke-dasharray:110;stroke-dashoffset:110;}
-    .hero-spman{animation:heroEntrance .9s cubic-bezier(.2,.9,.4,1.1) .3s both;}
+    .bot-bob  {animation:botBob 2.8s ease-in-out infinite;}
+    .bot-swing{animation:botSwing 3.6s ease-in-out infinite;transform-origin:150px -260px;}
+    .bot-eye  {animation:eyeBlink 4.2s ease-in-out infinite;transform-origin:150px 211px;}
+    .bot-pupil{animation:pupilLook 3.2s ease-in-out infinite;}
+    .bot-web  {stroke-dasharray:700;animation:webDraw 2.4s ease-out .4s both;}
+    .bot-glow {animation:glowPulse 1.8s ease-in-out infinite;}
+    .bot-ant  {animation:antBlink 1.2s steps(1) infinite;}
+    .hero-bot {animation:heroEntrance 1s cubic-bezier(.2,.9,.4,1.15) .3s both;}
     .bubble{animation:bubblePop .7s cubic-bezier(.2,.9,.4,1.15) 1.2s both;}
     .bubble-idle{animation:bubbleWave 3.5s ease-in-out infinite 2s;}
     .dot1{animation:typingDot 1.4s ease-in-out infinite .0s;}
     .dot2{animation:typingDot 1.4s ease-in-out infinite .2s;}
     .dot3{animation:typingDot 1.4s ease-in-out infinite .4s;}
-    .hero-webline{stroke-dasharray:300;animation:weblineGrow 1.2s ease-out .4s both;}
 
     /* ── utility ── */
     .a-slam{animation:slam .65s cubic-bezier(.2,.9,.4,1.3) both;}
@@ -131,14 +135,14 @@ const G = () => (
     .rr.on{opacity:1;transform:translateX(0);}
 
     /* ══ 3D SKILLS CUBE ══ */
-    .cube-scene{perspective:1100px;display:flex;align-items:center;justify-content:center;padding:10px 0 0;height:calc(var(--cube) + 118px);--cube:min(280px,76vw);}
+    .cube-scene{perspective:1100px;display:flex;align-items:center;justify-content:center;padding:10px 0 0;height:calc(var(--cube) + 118px);--cube:min(290px,78vw);}
     .cube{position:relative;width:var(--cube);height:var(--cube);transform-style:preserve-3d;touch-action:none;cursor:grab;user-select:none;}
     .cube:active{cursor:grabbing;}
     .cube-face{
       position:absolute;inset:0;border-radius:14px;overflow:hidden;
       backface-visibility:hidden;-webkit-backface-visibility:hidden;
       display:flex;flex-direction:column;align-items:center;justify-content:center;
-      padding:18px 18px 16px;text-align:center;
+      padding:16px 18px 14px;text-align:center;
       background:linear-gradient(160deg,rgba(13,27,75,.88),rgba(4,8,15,.94));
       border:1px solid rgba(192,18,26,.4);
       box-shadow:inset 0 0 42px rgba(0,0,0,.65),0 0 34px rgba(192,18,26,.14);
@@ -220,6 +224,7 @@ const G = () => (
 
     @media(max-width:768px){.hm{display:none!important;}.sm{display:flex!important;}}
     @media(min-width:769px){.sm{display:none!important;}}
+    @media(prefers-reduced-motion:reduce){.bot-bob,.bot-swing,.bot-eye,.bot-pupil,.bot-glow{animation:none!important;}}
   `}</style>
 );
 
@@ -257,11 +262,11 @@ const SKILLS_DATA = [
     },
     {
         icon: FaServer, cat: "Backend", col: "#1a2d6e",
-        items: [{ n: "PHP / Laravel", p: 72 }, { n: "MySQL", p: 75 }, { n: "Ajax", p: 68 }, { n: "REST Concepts", p: 65 }]
+        items: [{ n: "Spring Boot", p: 72 }, { n: "Flask", p: 70 }, { n: "PHP / Laravel", p: 72 }, { n: "MySQL", p: 75 }, { n: "REST APIs", p: 70 }]
     },
     {
-        icon: FaTerminal, cat: "Other Tech", col: "#0a5e3a",
-        items: [{ n: "C / C++", p: 70 }, { n: "Java", p: 65 }, { n: "Git / GitHub", p: 78 }, { n: "Problem-Solving", p: 82 }]
+        icon: FaTerminal, cat: "Languages & Tools", col: "#0a5e3a",
+        items: [{ n: "Java", p: 74 }, { n: "Python", p: 72 }, { n: "C / C++", p: 70 }, { n: "CLI / Terminal Basics", p: 72 }, { n: "Git / GitHub", p: 78 }]
     },
 ];
 
@@ -445,7 +450,7 @@ const LOCAL_PROJECTS = [
 
 const STATS_DATA = [
     { v: "2", l: "Universities" },
-    { v: "7+", l: "Tech Skills" },
+    { v: "15+", l: "Tech Skills" },
     { v: "57+", l: "GitHub Repos" },
     { v: "∞", l: "Eagerness to Learn" },
 ];
@@ -563,7 +568,6 @@ const ScrollSpider = () => {
 
     return (
         <div style={{ position: "fixed", right: 14, top: 0, zIndex: 8500, pointerEvents: "none", width: 56 }}>
-            {/* Web shoot lines */}
             {webs.map(w => (
                 <svg key={w.id} style={{ position: "fixed", right: 58, top: w.y + 14, pointerEvents: "none", zIndex: 8400, overflow: "visible" }}
                     width={w.len} height="2" viewBox={`0 0 ${w.len} 2`}>
@@ -573,26 +577,22 @@ const ScrollSpider = () => {
                         style={{ strokeDasharray: w.len, strokeDashoffset: w.len }} />
                 </svg>
             ))}
-            {/* Progress ring */}
             <svg style={{ position: "absolute", top: 72, left: "50%", transform: "translateX(-50%)", overflow: "visible" }} width="24" height="24" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="10" fill="none" stroke="rgba(245,200,66,.14)" strokeWidth="2" />
                 <circle cx="12" cy="12" r="10" fill="none" stroke="#f5c842" strokeWidth="2"
                     strokeDasharray={`${62.8 * pct} 62.8`} strokeLinecap="round"
                     style={{ transform: "rotate(-90deg)", transformOrigin: "12px 12px", filter: "drop-shadow(0 0 4px #f5c842)" }} />
             </svg>
-            {/* Anchor */}
             <div id="pg-anchor" style={{
                 position: "absolute", top: 86, left: "50%", transform: "translateX(-50%)",
                 width: 8, height: 8, borderRadius: "50%", background: "#f5c842",
                 boxShadow: "0 0 10px #f5c842, 0 0 20px rgba(245,200,66,.5)"
             }} />
-            {/* Thread */}
             <div id="pg-thread" style={{
                 position: "absolute", top: 90, left: "50%", transform: "translateX(-50%)",
                 width: 2, height: thH, background: "linear-gradient(to bottom,rgba(245,200,66,.9),rgba(245,200,66,.14))",
                 boxShadow: "0 0 7px rgba(245,200,66,.38)", borderRadius: 1
             }} />
-            {/* Spider */}
             <div id="pg-spider" style={{ position: "absolute", top: top, left: "50%", transform: "translateX(-50%)" }}>
                 <div style={{
                     position: "absolute", inset: -12, borderRadius: "50%",
@@ -635,7 +635,6 @@ const ScrollSpider = () => {
     );
 };
 
-/* ══════ NAVBAR ══════ */
 const Nav = ({ act }) => {
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
@@ -657,7 +656,6 @@ const Nav = ({ act }) => {
                 maxWidth: 1280, margin: "0 auto", padding: "0 24px", height: 66,
                 display: "flex", alignItems: "center", justifyContent: "space-between"
             }}>
-                {/* Logo */}
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <Emblem size={34} className="a-float" style={{ animationDuration: "3.2s" }} />
                     <div>
@@ -669,7 +667,6 @@ const Nav = ({ act }) => {
                         </div>
                     </div>
                 </div>
-                {/* Desktop links */}
                 <ul className="hm" style={{ display: "flex", listStyle: "none", gap: 4, alignItems: "center" }}>
                     {NAVS.map(n => (
                         <li key={n}>
@@ -686,7 +683,6 @@ const Nav = ({ act }) => {
                         </li>
                     ))}
                 </ul>
-                {/* CTA */}
                 <a onClick={e => { e.preventDefault(); go("CONTACT") }} href="#contact" data-c
                     className="chex fb hm"
                     style={{
@@ -699,7 +695,6 @@ const Nav = ({ act }) => {
                     onMouseLeave={e => { e.currentTarget.style.transform = ""; e.currentTarget.style.boxShadow = "0 4px 20px rgba(192,18,26,.4)"; }}>
                     HIRE ME
                 </a>
-                {/* Hamburger */}
                 <button className="sm" onClick={() => setOpen(o => !o)} data-c
                     style={{ background: "none", border: "none", padding: 8, flexDirection: "column", gap: 5, alignItems: "flex-end" }}>
                     {[0, 1, 2].map(i => (
@@ -735,29 +730,55 @@ const Nav = ({ act }) => {
 };
 
 /* ══════════════════════════════════════════════════════════
-   SPIDER-MAN HERO CHARACTER — full body SVG with speech bubble
+   BIT — original animated code-spider mascot with speech bubble
+   (swings on a silk thread, walks its legs, blinks, types code)
 ══════════════════════════════════════════════════════════ */
-const SpiderManHero = () => {
+const BOT_LEGS = [
+    [122, 212, 78, 160, 48, 196],
+    [120, 226, 62, 204, 34, 248],
+    [120, 240, 64, 256, 40, 302],
+    [124, 254, 84, 300, 72, 344],
+];
+const CODE_BITS = [
+    { t: "</>", x: 40, d: 0 }, { t: "{ }", x: 250, d: .7 }, { t: "=>", x: 70, d: 1.4 },
+    { t: "git", x: 232, d: 2.1 }, { t: "()", x: 28, d: 2.8 }, { t: "λ", x: 268, d: 3.5 },
+];
+
+const BotLeg = ({ l, i, side }) => {
+    const m = x => side === "r" ? 300 - x : x;
+    const [ax, ay, kx, ky, fx, fy] = l;
+    const anim = (i % 2 === 0) === (side === "l") ? "botLegA" : "botLegB";
+    return (
+        <g style={{ transformOrigin: `${m(ax)}px ${ay}px`, animation: `${anim} .9s ease-in-out ${i * .12}s infinite` }}>
+            <path d={`M ${m(ax)} ${ay} L ${m(kx)} ${ky} L ${m(fx)} ${fy}`} fill="none" stroke="#0d1b4b" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={`M ${m(ax)} ${ay} L ${m(kx)} ${ky} L ${m(fx)} ${fy}`} fill="none" stroke="#f5c842" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity=".7" />
+            <circle cx={m(kx)} cy={ky} r="5.5" fill="#c0121a" stroke="#04080f" strokeWidth="1.5" />
+            <circle cx={m(fx)} cy={fy} r="3.5" fill="#f5c842" />
+        </g>
+    );
+};
+
+const HeroBot = () => {
     const [typed, setTyped] = useState("");
     const [showDots, setShowDots] = useState(true);
-    const msg = "Hey there! I'm your friendly neighborhood Spider-Man! Welcome to Vibol's portfolio — this guy codes as fast as I swing!";
+    const msg = "Hi! I'm BIT, Vibol's code-spinning spider-bot. He weaves websites the way I weave webs — scroll down and see!";
 
     useEffect(() => {
         let i = 0;
+        let t;
         const pause = setTimeout(() => {
             setShowDots(false);
-            const t = setInterval(() => {
+            t = setInterval(() => {
                 i++;
                 setTyped(msg.slice(0, i));
                 if (i >= msg.length) clearInterval(t);
             }, 38);
-            return () => clearInterval(t);
         }, 1800);
-        return () => clearTimeout(pause);
+        return () => { clearTimeout(pause); clearInterval(t); };
     }, []);
 
     return (
-        <div className="hero-spman" style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <div className="hero-bot" style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center" }}>
 
             {/* Speech bubble */}
             <div className="bubble bubble-idle" style={{
@@ -766,7 +787,6 @@ const SpiderManHero = () => {
                 boxShadow: "0 8px 32px rgba(0,0,0,.45), 0 0 0 3px #c0121a",
                 marginBottom: 8, zIndex: 10,
             }}>
-                {/* Red stripe accent top */}
                 <div style={{
                     position: "absolute", top: 0, left: 0, right: 0, height: 4, borderRadius: "18px 18px 0 0",
                     background: "linear-gradient(to right,#c0121a,#0d1b4b)"
@@ -785,7 +805,6 @@ const SpiderManHero = () => {
                     }
                     {!showDots && typed.length < msg.length && <span style={{ display: "inline-block", width: 2, height: "1em", background: "#c0121a", marginLeft: 2, verticalAlign: "middle", animation: "typingDot .7s ease-in-out infinite" }} />}
                 </p>
-                {/* Bubble tail */}
                 <div style={{
                     position: "absolute", bottom: -14, right: 22, width: 0, height: 0,
                     borderLeft: "8px solid transparent", borderRight: "8px solid transparent",
@@ -798,149 +817,108 @@ const SpiderManHero = () => {
                 }} />
             </div>
 
-            {/* Spider-Man SVG */}
-            <svg viewBox="0 0 260 480" width="min(320px,42vw)"
-                style={{ aspectRatio: "260 / 480", filter: "drop-shadow(0 0 48px rgba(192,18,26,.65)) drop-shadow(0 0 18px rgba(192,18,26,.3))", overflow: "visible" }}>
+            {/* BIT SVG */}
+            <svg viewBox="0 0 300 420" width="min(320px,42vw)"
+                style={{ aspectRatio: "300 / 420", filter: "drop-shadow(0 0 40px rgba(192,18,26,.55))", overflow: "visible" }}>
                 <defs>
-                    <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stopColor="#e74c3c" />
-                        <stop offset="60%" stopColor="#c0121a" />
-                        <stop offset="100%" stopColor="#8b0000" />
+                    <linearGradient id="bRed" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stopColor="#ff3b3b" />
+                        <stop offset="55%" stopColor="#c0121a" />
+                        <stop offset="100%" stopColor="#6b0a0f" />
                     </linearGradient>
-                    <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
+                    <linearGradient id="bNavy" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor="#2c3e8a" />
-                        <stop offset="100%" stopColor="#0d1b4b" />
+                        <stop offset="100%" stopColor="#060c22" />
                     </linearGradient>
-                    <linearGradient id="gRedV" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#e74c3c" />
-                        <stop offset="100%" stopColor="#8b0000" />
-                    </linearGradient>
-                    <linearGradient id="gBlueV" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#2c3e8a" />
-                        <stop offset="100%" stopColor="#0a1240" />
-                    </linearGradient>
-                    <radialGradient id="gEye" cx="35%" cy="35%" r="60%">
-                        <stop offset="0%" stopColor="#ffffff" />
-                        <stop offset="60%" stopColor="#d0ecff" />
-                        <stop offset="100%" stopColor="#9ecfee" />
+                    <radialGradient id="bVisor" cx="40%" cy="35%" r="70%">
+                        <stop offset="0%" stopColor="#d9fdff" />
+                        <stop offset="55%" stopColor="#4fe3ff" />
+                        <stop offset="100%" stopColor="#0089b3" />
                     </radialGradient>
-                    <filter id="spGlow" x="-40%" y="-40%" width="180%" height="180%">
+                    <filter id="bGlow" x="-50%" y="-50%" width="200%" height="200%">
                         <feGaussianBlur stdDeviation="3" result="b" />
-                        <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-                    </filter>
-                    <filter id="spGlowS" x="-60%" y="-60%" width="220%" height="220%">
-                        <feGaussianBlur stdDeviation="5" result="b" />
                         <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
                     </filter>
                 </defs>
 
-                {/* Web line from hand to top */}
-                <line className="sp-web hero-webline" x1="197" y1="138" x2="310" y2="-20"
-                    stroke="#f5c842" strokeWidth="2" strokeLinecap="round" filter="url(#spGlowS)" />
-                <line className="sp-web" x1="197" y1="138" x2="305" y2="-12"
-                    stroke="rgba(245,200,66,.3)" strokeWidth="1" strokeLinecap="round"
-                    style={{ animationDelay: ".15s" }} />
+                {/* Background web (draws itself in) */}
+                <g stroke="rgba(245,200,66,.28)" strokeWidth="1" fill="none" className="bot-web">
+                    {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(a => {
+                        const r = a * Math.PI / 180;
+                        return <line key={a} x1="150" y1="150" x2={150 + Math.cos(r) * 150} y2={150 + Math.sin(r) * 150} />;
+                    })}
+                    {[40, 80, 120].map(rad => (
+                        <polygon key={rad} points={[...Array(12)].map((_, k) => {
+                            const r = k * 30 * Math.PI / 180;
+                            return `${150 + Math.cos(r) * rad},${150 + Math.sin(r) * rad}`;
+                        }).join(" ")} />
+                    ))}
+                </g>
 
-                <g className="sp-body">
-                    {/* ── LEFT LEG ── */}
-                    <g className="sp-leg-l">
-                        <path d="M 104 318 Q 90 365 83 408" fill="none" stroke="url(#gBlueV)" strokeWidth="26" strokeLinecap="round" />
-                        <path d="M 83 408 Q 75 452 80 478" fill="none" stroke="url(#gRedV)" strokeWidth="20" strokeLinecap="round" />
-                        <ellipse cx="78" cy="482" rx="18" ry="9" fill="#c0121a" />
-                        {/* shoe sole */}
-                        <path d="M 60 482 Q 78 488 96 482" fill="none" stroke="#8b0000" strokeWidth="3" strokeLinecap="round" />
+                {/* Floating code particles */}
+                {CODE_BITS.map(c => (
+                    <text key={c.t} x={c.x} y="330" textAnchor="middle" fontFamily="'JetBrains Mono',monospace"
+                        fontSize="15" fontWeight="700" fill="#f5c842"
+                        style={{ animation: `codeRise 4.2s ease-out ${c.d}s infinite`, opacity: 0 }}>{c.t}</text>
+                ))}
+
+                <g className="bot-bob">
+                    <g className="bot-swing">
+                        {/* Silk thread */}
+                        <line x1="150" y1="-260" x2="150" y2="180" stroke="#f5c842" strokeWidth="2" opacity=".85" filter="url(#bGlow)" />
+
+                        {/* Legs */}
+                        {BOT_LEGS.map((l, i) => <BotLeg key={"l" + i} l={l} i={i} side="l" />)}
+                        {BOT_LEGS.map((l, i) => <BotLeg key={"r" + i} l={l} i={i} side="r" />)}
+
+                        {/* Abdomen */}
+                        <ellipse cx="150" cy="300" rx="56" ry="62" fill="url(#bNavy)" stroke="#c0121a" strokeWidth="3" />
+                        <g stroke="#f5c842" strokeWidth="1.6" fill="none" opacity=".75">
+                            <path d="M150 262 V284 H126 V312" />
+                            <path d="M150 284 H174 V322" />
+                            <path d="M130 340 Q150 352 170 340" />
+                        </g>
+                        <circle cx="126" cy="312" r="3" fill="#f5c842" />
+                        <circle cx="174" cy="322" r="3" fill="#f5c842" />
+                        <text x="150" y="318" textAnchor="middle" fontFamily="'JetBrains Mono',monospace" fontSize="20" fontWeight="700"
+                            fill="#4fe3ff" className="bot-glow" filter="url(#bGlow)">{"</>"}</text>
+
+                        {/* Antennae */}
+                        <line x1="134" y1="184" x2="118" y2="154" stroke="#0d1b4b" strokeWidth="4" strokeLinecap="round" />
+                        <line x1="166" y1="184" x2="182" y2="154" stroke="#0d1b4b" strokeWidth="4" strokeLinecap="round" />
+                        <circle cx="118" cy="152" r="5" className="bot-ant" fill="#f5c842" />
+                        <circle cx="182" cy="152" r="5" className="bot-ant" fill="#f5c842" style={{ animationDelay: ".6s" }} />
+
+                        {/* Head */}
+                        <ellipse cx="150" cy="214" rx="46" ry="38" fill="url(#bRed)" stroke="#6b0a0f" strokeWidth="3" />
+                        <ellipse cx="136" cy="196" rx="14" ry="6" fill="white" opacity=".18" />
+
+                        {/* Visor + single eye */}
+                        <rect x="110" y="196" width="80" height="30" rx="15" fill="#04080f" stroke="#f5c842" strokeWidth="1.5" />
+                        <g className="bot-eye">
+                            <ellipse cx="150" cy="211" rx="30" ry="10" fill="url(#bVisor)" filter="url(#bGlow)" />
+                            <g className="bot-pupil">
+                                <circle cx="150" cy="211" r="6.5" fill="#04080f" />
+                                <circle cx="152" cy="209" r="1.8" fill="white" />
+                            </g>
+                        </g>
+
+                        {/* Smile + cheek LEDs */}
+                        <path d="M140 236 Q150 244 160 236" fill="none" stroke="#f5c842" strokeWidth="2.4" strokeLinecap="round" />
+                        <circle cx="117" cy="234" r="3" fill="#ff9aa0" opacity=".7" />
+                        <circle cx="183" cy="234" r="3" fill="#ff9aa0" opacity=".7" />
+
+                        {/* Tiny laptop with typing code */}
+                        <g transform="translate(118 252)">
+                            <rect x="0" y="0" width="64" height="38" rx="4" fill="#0d1b4b" stroke="#f5c842" strokeWidth="1.5" />
+                            <rect x="4" y="4" width="56" height="28" rx="2" fill="#04080f" />
+                            {[[8, 10, 30, "#4fe3ff"], [8, 16, 42, "#f5c842"], [14, 22, 26, "#ff5c63"], [8, 28, 36, "#4fe3ff"]].map(([x, y, w, c], k) => (
+                                <rect key={k} x={x} y={y} width={w} height="3" rx="1.5" fill={c}
+                                    style={{ transformOrigin: `${x}px ${y}px`, animation: `codeType 2.4s steps(6) ${k * .35}s infinite` }} />
+                            ))}
+                            <path d="M-6 38 H70 L64 44 H0 Z" fill="#1a2d6e" stroke="#f5c842" strokeWidth="1.2" />
+                        </g>
                     </g>
-                    {/* ── RIGHT LEG ── */}
-                    <g className="sp-leg-r">
-                        <path d="M 156 318 Q 170 363 177 406" fill="none" stroke="url(#gBlueV)" strokeWidth="26" strokeLinecap="round" />
-                        <path d="M 177 406 Q 185 450 180 476" fill="none" stroke="url(#gRedV)" strokeWidth="20" strokeLinecap="round" />
-                        <ellipse cx="181" cy="480" rx="18" ry="9" fill="#c0121a" />
-                        <path d="M 163 480 Q 181 486 199 480" fill="none" stroke="#8b0000" strokeWidth="3" strokeLinecap="round" />
-                    </g>
-
-                    {/* ── TORSO ── */}
-                    <path d="M 96 178 Q 80 225 82 318 L 178 318 Q 180 225 164 178 Z" fill="url(#gBlue)" />
-                    {/* Red chest stripe */}
-                    <path d="M 108 182 Q 102 228 104 308 L 156 308 Q 158 228 152 182 Z" fill="url(#gRed)" />
-
-                    {/* Torso web lines */}
-                    <g stroke="rgba(0,0,0,.28)" strokeWidth=".9" fill="none">
-                        {[[-22, -52], [-12, -58], [0, -62], [12, -58], [22, -52], [30, -42], [34, -30], [32, -18], [-32, -18], [-34, -30], [-30, -42]].map(([dx, dy], i) => (
-                            <line key={i} x1="130" y1="248" x2={130 + dx * 1.6} y2={248 + dy * 1.3} />
-                        ))}
-                        <ellipse cx="130" cy="248" rx="18" ry="12" />
-                        <ellipse cx="130" cy="248" rx="35" ry="22" />
-                        <ellipse cx="130" cy="248" rx="52" ry="35" />
-                    </g>
-
-                    {/* Spider emblem on chest */}
-                    <g transform="translate(108,228)" filter="url(#spGlow)" opacity=".82">
-                        <path d="M22 2 L35 14 L31 40 L22 30 L13 40 L9 14 Z" fill="black" />
-                        <line x1="6" y1="13" x2="22" y2="20" stroke="black" strokeWidth="2" />
-                        <line x1="4" y1="24" x2="20" y2="24" stroke="black" strokeWidth="2" />
-                        <line x1="8" y1="35" x2="20" y2="28" stroke="black" strokeWidth="1.6" />
-                        <line x1="38" y1="13" x2="22" y2="20" stroke="black" strokeWidth="2" />
-                        <line x1="40" y1="24" x2="24" y2="24" stroke="black" strokeWidth="2" />
-                        <line x1="36" y1="35" x2="24" y2="28" stroke="black" strokeWidth="1.6" />
-                    </g>
-
-                    {/* ── RIGHT ARM (web hand) ── */}
-                    <g className="sp-arm-r">
-                        <path d="M 160 182 Q 190 158 205 138" fill="none" stroke="url(#gRed)" strokeWidth="23" strokeLinecap="round" />
-                        <path d="M 205 138 Q 218 122 202 132" fill="none" stroke="url(#gRed)" strokeWidth="18" strokeLinecap="round" />
-                        {/* web-shooting hand */}
-                        <ellipse cx="197" cy="138" rx="14" ry="10" fill="#9b0e16" transform="rotate(-22 197 138)" />
-                        {/* fingers extended for web */}
-                        <line x1="192" y1="130" x2="200" y2="120" stroke="#9b0e16" strokeWidth="4" strokeLinecap="round" />
-                        <line x1="198" y1="128" x2="208" y2="120" stroke="#9b0e16" strokeWidth="4" strokeLinecap="round" />
-                        <line x1="203" y1="132" x2="211" y2="126" stroke="#9b0e16" strokeWidth="3" strokeLinecap="round" />
-                        {/* web flash */}
-                        <circle cx="200" cy="126" r="5" fill="rgba(245,200,66,.6)" filter="url(#spGlowS)"
-                            style={{ animation: "typingDot .9s ease-in-out infinite" }} />
-                    </g>
-
-                    {/* ── LEFT ARM ── */}
-                    <g className="sp-arm-l">
-                        <path d="M 100 182 Q 72 205 57 228" fill="none" stroke="url(#gBlue)" strokeWidth="23" strokeLinecap="round" />
-                        <path d="M 57 228 Q 42 252 49 268" fill="none" stroke="url(#gBlue)" strokeWidth="18" strokeLinecap="round" />
-                        <ellipse cx="48" cy="268" rx="13" ry="9" fill="#0d1b4b" transform="rotate(16 48 268)" />
-                    </g>
-
-                    {/* ── NECK ── */}
-                    <rect x="120" y="162" width="20" height="24" rx="4" fill="url(#gRed)" />
-
-                    {/* ── HEAD ── */}
-                    <ellipse cx="130" cy="128" rx="46" ry="52" fill="url(#gRed)" />
-                    {/* Head shading */}
-                    <ellipse cx="130" cy="128" rx="46" ry="52" fill="rgba(0,0,0,.12)" />
-
-                    {/* Blue side panels on head */}
-                    <path d="M 84 120 Q 80 140 88 160 Q 102 170 122 164 Q 110 148 110 128 Q 110 110 115 98 Q 97 106 84 120Z" fill="url(#gBlue)" />
-                    <path d="M 176 120 Q 180 140 172 160 Q 158 170 138 164 Q 150 148 150 128 Q 150 110 145 98 Q 163 106 176 120Z" fill="url(#gBlue)" />
-
-                    {/* Head web lines */}
-                    <g stroke="rgba(0,0,0,.22)" strokeWidth=".9" fill="none">
-                        <path d="M 130 78 Q 152 98 165 124 Q 172 148 164 166" />
-                        <path d="M 130 78 Q 108 98 95 124 Q 88 148 96 166" />
-                        <path d="M 130 78 L 130 180" />
-                        <ellipse cx="130" cy="128" rx="24" ry="26" />
-                        <ellipse cx="130" cy="128" rx="40" ry="44" />
-                    </g>
-
-                    {/* ── EYES (large white lenses) ── */}
-                    <path d="M 90 116 Q 84 102 98 96 Q 116 88 123 103 Q 126 118 116 126 Q 102 133 90 116 Z"
-                        fill="url(#gEye)" filter="url(#spGlow)" />
-                    {/* Eye highlight */}
-                    <ellipse cx="101" cy="103" rx="5" ry="3.5" fill="white" opacity=".85" />
-                    <path d="M 170 116 Q 176 102 162 96 Q 144 88 137 103 Q 134 118 144 126 Q 158 133 170 116 Z"
-                        fill="url(#gEye)" filter="url(#spGlow)" />
-                    <ellipse cx="159" cy="103" rx="5" ry="3.5" fill="white" opacity=".85" />
-
-                    {/* ── eye outline ── */}
-                    <path d="M 90 116 Q 84 102 98 96 Q 116 88 123 103 Q 126 118 116 126 Q 102 133 90 116 Z"
-                        fill="none" stroke="rgba(0,0,0,.35)" strokeWidth="1.2" />
-                    <path d="M 170 116 Q 176 102 162 96 Q 144 88 137 103 Q 134 118 144 126 Q 158 133 170 116 Z"
-                        fill="none" stroke="rgba(0,0,0,.35)" strokeWidth="1.2" />
                 </g>
             </svg>
 
@@ -948,7 +926,7 @@ const SpiderManHero = () => {
             <div style={{
                 width: 180, height: 16, borderRadius: "50%",
                 background: "radial-gradient(ellipse,rgba(192,18,26,.35),transparent 70%)",
-                marginTop: -12, filter: "blur(6px)"
+                marginTop: 4, filter: "blur(6px)"
             }} />
         </div>
     );
@@ -1007,14 +985,12 @@ const Hero = () => (
         }} />
         <City />
 
-        {/* Main hero grid — LEFT: text | RIGHT: Spider-Man */}
-        <div style={{
+        <div className="hero-grid" style={{
             position: "relative", zIndex: 5, width: "100%", maxWidth: 1280, margin: "0 auto",
             padding: "0 32px", display: "grid", gridTemplateColumns: "1fr 1fr",
             alignItems: "center", gap: 24, minHeight: "calc(100vh - 66px)"
         }}>
 
-            {/* ── LEFT: Portfolio text ── */}
             <div style={{ padding: "20px 0" }}>
                 <p className="fj a-up d1" style={{
                     fontSize: ".68rem", letterSpacing: 8,
@@ -1041,7 +1017,6 @@ const Hero = () => (
                     Front-End Developer · ICT Student · Spider-Man Fan
                 </p>
 
-                {/* Stats grid */}
                 <div className="a-up d5" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 8, marginBottom: 30 }}>
                     {STATS_DATA.map((s, i) => (
                         <div key={i} className="chex" style={{
@@ -1055,7 +1030,6 @@ const Hero = () => (
                     ))}
                 </div>
 
-                {/* CTAs */}
                 <div className="a-up d6" style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
                     <button onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })} data-c className="chex fb"
                         style={{
@@ -1080,17 +1054,15 @@ const Hero = () => (
                 </div>
             </div>
 
-            {/* ── RIGHT: Spider-Man character ── */}
             <div style={{
                 display: "flex", alignItems: "center", justifyContent: "center",
                 paddingBottom: 40, paddingTop: 20
             }}>
-                <SpiderManHero />
+                <HeroBot />
             </div>
 
-        </div>{/* end grid */}
+        </div>
 
-        {/* Scroll nudge */}
         <div className="a-in d8" style={{
             position: "absolute", bottom: 22, left: "50%", transform: "translateX(-50%)",
             display: "flex", flexDirection: "column", alignItems: "center", gap: 7, zIndex: 5
@@ -1099,8 +1071,7 @@ const Hero = () => (
             <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#c0121a", animation: "pulseR 1.8s ease-in-out infinite" }} />
         </div>
 
-        {/* Responsive: stack on mobile */}
-        <style>{`@media(max-width:768px){#home>div:nth-child(6){grid-template-columns:1fr!important;}}`}</style>
+        <style>{`@media(max-width:768px){.hero-grid{grid-template-columns:1fr!important;}}`}</style>
     </section>
 );
 
@@ -1153,7 +1124,6 @@ const About = () => (
         <ST pre="THE" acc="DEVELOPER" post="" />
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 60, alignItems: "center" }}>
 
-            {/* 180° Flip Card */}
             <div className="rl flip-w" style={{ width: 300, height: 440, margin: "0 auto", position: "relative" }}>
                 <div className="flip-i">
                     {/* FRONT */}
@@ -1167,7 +1137,6 @@ const About = () => (
                             background: "linear-gradient(160deg,#0c1428 0%,#0d1b4b 40%,#6b0a0f 80%,#c0121a 100%)"
                         }}>
                             <div className="wp" style={{ position: "absolute", inset: 0, opacity: .1 }} />
-                            {/* Avatar placeholder with spider */}
                             <div style={{
                                 width: 120, height: 120, borderRadius: "50%", border: "3px solid #f5c842",
                                 background: "linear-gradient(135deg,#1a2d6e,#c0121a)",
@@ -1184,7 +1153,6 @@ const About = () => (
                                 position: "absolute", bottom: 0, left: 0, right: 0, height: "40%",
                                 background: "linear-gradient(to top,rgba(4,8,15,.85),transparent)"
                             }} />
-                            {/* corner web */}
                             <div style={{ position: "absolute", top: 0, left: 0, width: 55, height: 55, opacity: .28 }}>
                                 <svg viewBox="0 0 55 55"><path d="M0 0L55 0L0 55" fill="none" stroke="#f5c842" strokeWidth=".8" /><line x1="0" y1="0" x2="27" y2="27" stroke="#f5c842" strokeWidth=".5" /></svg>
                             </div>
@@ -1203,10 +1171,15 @@ const About = () => (
                             <FaMapMarkerAlt size={12} color="#f5c842" /> Phnom Penh, Cambodia
                         </div>
                         <p className="fr" style={{ fontSize: ".86rem", lineHeight: 1.7, color: "rgba(255,255,255,.88)", marginBottom: 14 }}>
-                            Motivated ICT student passionate about Front-End Development. Skilled in HTML, CSS, JavaScript & ReactJS.
+                            Motivated ICT student passionate about Front-End Development, with Java/Spring Boot and Python/Flask on the backend.
                         </p>
                         <div style={{ display: "flex", flexWrap: "wrap", gap: 6, justifyContent: "center" }}>
-                            {[{ Icon: FaReact, t: "React" }, { Icon: FaCss3Alt, t: "CSS" }, { Icon: FaJs, t: "JS" }, { Icon: FaPhp, t: "PHP" }, { Icon: SiMysql, t: "MySQL" }].map(s => (
+                            {[
+                                { Icon: FaReact, t: "React" }, { Icon: FaJs, t: "JS" }, { Icon: FaCss3Alt, t: "CSS" },
+                                { Icon: FaJava, t: "Java" }, { Icon: SiSpringboot, t: "Spring" },
+                                { Icon: FaPython, t: "Python" }, { Icon: SiFlask, t: "Flask" },
+                                { Icon: FaPhp, t: "PHP" }, { Icon: SiMysql, t: "MySQL" },
+                            ].map(s => (
                                 <span key={s.t} className="tag" style={{ gap: 6 }}><s.Icon size={12} />{s.t}</span>
                             ))}
                         </div>
@@ -1214,7 +1187,6 @@ const About = () => (
                 </div>
             </div>
 
-            {/* Bio text */}
             <div className="rr">
                 <div className="fj" style={{ fontSize: ".66rem", letterSpacing: 6, color: "rgba(245,200,66,.75)", textTransform: "uppercase", marginBottom: 8 }}>PROFILE</div>
                 <h2 className="fb" style={{
@@ -1227,7 +1199,7 @@ const About = () => (
                     Front-End Dev · ICT Student · Phnom Penh
                 </div>
                 <p className="fr" style={{ fontSize: "1rem", lineHeight: 1.85, color: "rgba(240,240,240,.82)", marginBottom: 16 }}>
-                    Motivated ICT Management student with a strong interest in Web Development, especially Front-End Development. Skilled in HTML, CSS, JavaScript, and ReactJS, with hands-on experience through academic and personal projects.
+                    Motivated ICT Management student with a strong interest in Web Development, especially Front-End Development. Skilled in HTML, CSS, JavaScript, and ReactJS, and building backends with Java/Spring Boot and Python/Flask — comfortable working from the command line.
                 </p>
                 <p className="fr" style={{ fontSize: "1rem", lineHeight: 1.85, color: "rgba(240,240,240,.62)", marginBottom: 20 }}>
                     Eager to gain real-world experience, improve technical skills, and contribute to innovative IT solutions — one line of code at a time.
@@ -1236,14 +1208,13 @@ const About = () => (
                     <span style={{ color: "#f5c842", fontSize: "1rem" }}>"With great power comes great responsibility."</span>
                 </blockquote>
 
-                {/* Languages */}
                 <div style={{ marginBottom: 20 }}>
                     <div className="fj" style={{ fontSize: ".64rem", letterSpacing: 5, color: "rgba(192,18,26,.9)", textTransform: "uppercase", marginBottom: 12 }}>Languages</div>
                     {LANGS.map(l => <LangBar key={l.name} name={l.name} pct={l.pct} />)}
                 </div>
 
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
-                    {["HTML", "CSS", "JavaScript", "React.js", "Bootstrap", "Tailwind", "PHP", "MySQL", "C/C++", "Ajax", "Laravel", "Git"].map(t => (
+                    {["HTML", "CSS", "JavaScript", "React.js", "Bootstrap", "Tailwind", "Java", "Spring Boot", "Python", "Flask", "PHP", "Laravel", "MySQL", "C/C++", "Ajax", "CLI / Bash", "Git"].map(t => (
                         <span key={t} className="tag">{t}</span>
                     ))}
                 </div>
@@ -1256,26 +1227,26 @@ const About = () => (
    SKILLS — interactive 3D rotating cube
    ══════════════════════════════════════════════════════════ */
 const CUBE_FACE_BTNS = [
-    { key: "overview", label: "Overview",    x: -12, y: 0 },
-    { key: "frontend", label: "Frontend",    x: -10, y: -90 },
-    { key: "design",   label: "UI & Design", x: -10, y: -180 },
-    { key: "backend",  label: "Backend",     x: -10, y: 90 },
-    { key: "other",    label: "Other Tech",  x: -88, y: 0 },
-    { key: "quote",    label: "Spider",      x: 88,  y: 0 },
+    { key: "overview", label: "Overview",     x: -12, y: 0 },
+    { key: "frontend", label: "Frontend",     x: -10, y: -90 },
+    { key: "design",   label: "UI & Design",  x: -10, y: -180 },
+    { key: "backend",  label: "Backend",      x: -10, y: 90 },
+    { key: "other",    label: "Lang & Tools", x: -88, y: 0 },
+    { key: "quote",    label: "Spider",       x: 88,  y: 0 },
 ];
 
 const SKILL_FACE_CLASS = ["cube-right", "cube-back", "cube-left", "cube-top"];
 
 const CubeSkillFace = ({ s, seen, i }) => (
     <>
-        <s.icon size={42} color="#f5c842" style={{ filter: `drop-shadow(0 0 14px ${s.col})`, marginBottom: 4 }} />
-        <div className="fb" style={{ fontSize: "1.15rem", letterSpacing: 4, color: "#f5c842", textShadow: `0 0 14px ${s.col}` }}>{s.cat.toUpperCase()}</div>
-        <div style={{ width: 34, height: 2, background: `linear-gradient(to right,transparent,${s.col},transparent)`, margin: "6px auto 10px" }} />
+        <s.icon size={36} color="#f5c842" style={{ filter: `drop-shadow(0 0 14px ${s.col})`, marginBottom: 4 }} />
+        <div className="fb" style={{ fontSize: "1.1rem", letterSpacing: 3, color: "#f5c842", textShadow: `0 0 14px ${s.col}` }}>{s.cat.toUpperCase()}</div>
+        <div style={{ width: 34, height: 2, background: `linear-gradient(to right,transparent,${s.col},transparent)`, margin: "5px auto 8px" }} />
         {s.items.map((it, j) => (
-            <div key={it.n} style={{ width: "100%", marginBottom: j === s.items.length - 1 ? 0 : 8 }}>
+            <div key={it.n} style={{ width: "100%", marginBottom: j === s.items.length - 1 ? 0 : 7 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 3, gap: 8 }}>
-                    <span className="fj" style={{ fontSize: ".58rem", color: "rgba(240,240,240,.6)", letterSpacing: 1, textAlign: "left" }}>{it.n}</span>
-                    <span className="fj" style={{ fontSize: ".58rem", color: "#f5c842" }}>{it.p}%</span>
+                    <span className="fj" style={{ fontSize: ".56rem", color: "rgba(240,240,240,.65)", letterSpacing: 1, textAlign: "left" }}>{it.n}</span>
+                    <span className="fj" style={{ fontSize: ".56rem", color: "#f5c842" }}>{it.p}%</span>
                 </div>
                 <div style={{ height: 3, borderRadius: 2, background: "rgba(255,255,255,.08)", overflow: "hidden" }}>
                     {seen && (
@@ -1319,7 +1290,7 @@ const SkillsCube = () => {
                 }
             } else if (!s.dragging) {
                 if (s.pauseFrames > 0) s.pauseFrames -= 1;
-                else s.y += dt * .022; // auto-spin
+                else s.y += dt * .022;
             }
             if (cubeRef.current) cubeRef.current.style.transform = `rotateX(${s.x}deg) rotateY(${s.y}deg)`;
             raf = requestAnimationFrame(tick);
@@ -1357,20 +1328,17 @@ const SkillsCube = () => {
                 <div ref={cubeRef} className="cube"
                     onPointerDown={onPointerDown} onPointerMove={onPointerMove}
                     onPointerUp={endDrag} onPointerCancel={endDrag} onPointerLeave={endDrag}>
-                    {/* FRONT — overview */}
                     <div className="cube-face cube-front" style={{ background: "linear-gradient(165deg,#1a2d6e 0%,#0d1b4b 45%,#3d060a 100%)", border: "1px solid rgba(245,200,66,.4)" }}>
                         <Emblem size={96} style={{ marginBottom: 8 }} />
                         <div className="fb" style={{ fontSize: "1.8rem", letterSpacing: 6, lineHeight: 1.05, color: "#f0f0f0", textShadow: "2px 2px 0 #c0121a" }}>CHHORN<br />VIBOL</div>
                         <div className="fbn" style={{ fontSize: ".68rem", letterSpacing: 5, color: "#f5c842", marginTop: 6 }}>SKILLS LOADOUT</div>
                         <div className="fj" style={{ fontSize: ".52rem", letterSpacing: 3, color: "rgba(240,240,240,.35)", marginTop: 14, textTransform: "uppercase" }}>Drag to spin · tap a button</div>
                     </div>
-                    {/* SIDE FACES — the 4 skill categories */}
                     {SKILLS_DATA.map((s, i) => (
                         <div key={s.cat} className={`cube-face ${SKILL_FACE_CLASS[i]}`}>
                             <CubeSkillFace s={s} seen={seen} i={i} />
                         </div>
                     ))}
-                    {/* BOTTOM — spider quote */}
                     <div className="cube-face cube-bottom" style={{ background: "linear-gradient(160deg,#c0121a 0%,#3d060a 60%,#04080f 100%)", border: "1px solid rgba(245,200,66,.45)" }}>
                         <FaSpider size={52} color="#f5c842" style={{ filter: "drop-shadow(0 0 14px rgba(245,200,66,.5))", marginBottom: 12 }} />
                         <div className="fb" style={{ fontSize: "1rem", letterSpacing: 2, lineHeight: 1.55, color: "#f0f0f0", maxWidth: 230 }}>WITH GREAT POWER COMES GREAT RESPONSIBILITY</div>
@@ -1378,7 +1346,6 @@ const SkillsCube = () => {
                     </div>
                 </div>
             </div>
-            {/* Face navigation */}
             <div style={{ display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap", marginTop: 8 }}>
                 {CUBE_FACE_BTNS.map(f => (
                     <button key={f.key} onClick={() => goTo(f)} data-c className={`cube-btn fj${active === f.key ? " on" : ""}`}
@@ -1479,7 +1446,6 @@ const Experience = () => (
 const ProjCard = ({ p, i }) => (
     <div className="rv flip-w" style={{ animationDelay: i * .1 + "s", height: 290 }}>
         <div className="flip-i">
-            {/* FRONT */}
             <div className="flip-f ccorn" style={{
                 overflow: "hidden",
                 background: `linear-gradient(140deg,${p.bg},rgba(4,8,15,.85))`,
@@ -1502,7 +1468,6 @@ const ProjCard = ({ p, i }) => (
                 <p className="fr" style={{ fontSize: ".88rem", lineHeight: 1.7, color: "rgba(240,240,240,.6)", marginBottom: 16 }}>{p.desc}</p>
                 <div className="fj" style={{ fontSize: ".64rem", letterSpacing: 3, color: "rgba(240,240,240,.3)" }}>Hover to flip ↻</div>
             </div>
-            {/* BACK */}
             <div className="flip-b ccorn" style={{
                 background: `linear-gradient(135deg,${p.col}30,#04080f)`,
                 border: `2px solid ${p.col}`,
@@ -1640,7 +1605,6 @@ const Contact = () => (
                 Looking for a motivated front-end developer passionate about building great web experiences? My spider-sense is tingling — let's connect!
             </p>
 
-            {/* Real contact info */}
             <div style={{
                 display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 1,
                 background: "rgba(192,18,26,.1)", border: "1px solid rgba(192,18,26,.2)",
@@ -1663,7 +1627,7 @@ const Contact = () => (
                 {[
                     { Icon: FaEnvelope, lb: "EMAIL", href: "mailto:chhornvibol19@gmail.com" },
                     { Icon: FaGithub, lb: "GITHUB", href: "https://github.com/vibol18" },
-                    { Icon: FaPhoneAlt, lb: "CALL", href: "tel:+85596605192" },
+                    { Icon: FaPhoneAlt, lb: "CALL", href: "tel:+855966051926" },
                 ].map(s => (
                     <a key={s.lb} href={s.href} data-c className="fb chex"
                         style={{
@@ -1679,17 +1643,17 @@ const Contact = () => (
                 ))}
             </div>
 
-            <button data-c className="chex fb"
+            <a href="mailto:chhornvibol19@gmail.com" data-c className="chex fb"
                 style={{
                     fontSize: "1rem", letterSpacing: 5, padding: "16px 44px", background: "#c0121a",
                     color: "#fff", border: "none", boxShadow: "0 6px 32px rgba(192,18,26,.5)",
                     animation: "pulseR 2.5s ease-in-out infinite", transition: "transform .22s",
-                    display: "inline-flex", alignItems: "center", gap: 12
+                    display: "inline-flex", alignItems: "center", gap: 12, textDecoration: "none"
                 }}
                 onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-3px) scale(1.04)"; }}
                 onMouseLeave={e => { e.currentTarget.style.transform = ""; }}>
                 <FaSpider size={19} /> HIRE ME NOW
-            </button>
+            </a>
         </div>
     </section>
 );
@@ -1700,7 +1664,7 @@ const Footer = () => (
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, marginBottom: 7, flexWrap: "wrap" }}>
             <Emblem size={24} />
             <span className="fb" style={{ letterSpacing: 4, fontSize: ".82rem", color: "rgba(240,240,240,.25)" }}>
-                CRAFTED BY <span style={{ color: "#c0121a" }}>CHHORN VIBOL</span> · THE FRIENDLY NEIGHBORHOOD DEVELOPER · © 2025
+                CRAFTED BY <span style={{ color: "#c0121a" }}>CHHORN VIBOL</span> · THE FRIENDLY NEIGHBORHOOD DEVELOPER · © 2026
             </span>
         </div>
         <div className="fj" style={{ fontSize: ".6rem", letterSpacing: 4, color: "rgba(240,240,240,.16)", textTransform: "uppercase" }}>
