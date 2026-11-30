@@ -1014,7 +1014,7 @@ const Hero = () => (
                     fontSize: "clamp(.85rem,2.5vw,1.2rem)", letterSpacing: 6,
                     color: "rgba(245,200,66,.85)", marginBottom: 28, textTransform: "uppercase"
                 }}>
-                    Full-stack Developer · ICT Student · Spider-Man Fan
+                    Full-stack Developer · ICT Student
                 </p>
 
                 <div className="a-up d5" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 8, marginBottom: 30 }}>
